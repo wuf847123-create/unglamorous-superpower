@@ -44,6 +44,10 @@ def main() -> None:
     # which is, after all, the whole pitch.
     written = target.read_text(encoding="utf-8")
     assert written == LINE + "\n", "written entry does not match LINE"
+    # Byte-level check too: no truncation, no encoding surprise.
+    raw = target.read_bytes()
+    assert raw == (LINE + "\n").encode("utf-8"), "entry.txt bytes differ"
+    print(f"Wrote {target} ({len(raw)} bytes, verified identical)")
 
 
 if __name__ == "__main__":
